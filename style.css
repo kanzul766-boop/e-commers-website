@@ -1,0 +1,76 @@
+.carousel-item{margin-top: 0px;
+    height: 70vh;
+}
+.carousel-item img{
+    object-fit: contain;
+}
+
+.card img{
+    height: 300px;
+        object-fit: contain;
+
+}
+.footer {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 50px 20px 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #ff4c60;
+}
+
+.footer p, .footer a {
+    font-size: 14px;
+    color: #ccc;
+    text-decoration: none;
+    display: block;
+    margin: 6px 0;
+}
+
+.footer a:hover {
+    color: #fff;
+}
+
+.newsletter input {
+    padding: 10px;
+    width: 70%;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+}
+
+.newsletter button {
+    padding: 10px 15px;
+    border: none;
+    background: #ff4c60;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.newsletter button:hover {
+    background: #ff2e4d;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #333;
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 13px;
+    color: #aaa;
+}
+.navbar{
+    background-color: #1a1a2e;
+}
