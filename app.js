@@ -5,19 +5,19 @@ var allProducts = {
                 lotion: {
                     name: "ponds moisturizing lotion",
                     price: 500,
-                    src: "https://enemmall.com/cdn/shop/files/3310796_639f0a87-b872-497b-81d5-abcde531b83c_1800x1800.jpg?v=1757331072",
+                    src:"./images/images2.webp",
                     description: "POND'S Moisturising Lotion is a light, non-greasy lotion that gives you silky smooth skin. Its unique formulation is enriched with vitamins that soften your skin."
                 },
                 "face wash": {
                     name: "ponds face wash",
                     price: 1500,
-                    src: "https://www.urbanbeauty.pk/cdn/shop/files/Ponds_Bright_Miracle_Niasorcinol_Facial_Foam_50g_754x.jpg?v=1731929645",
+                    src: "./images/images3.webp",
                     description: "POND'S face wash is a light, non-greasy lotion that gives you silky smooth skin. Its unique formulation is enriched with vitamins that soften your skin."
                 },
                 "vanishing cream": {
                     name: "ponds vanishing cream",
                     price: 2500,
-                    src: "https://www.beautybulletin.com/wp-content/uploads/2015/08/14942-pond-s-lasting-oil-control-vanishing-cream-26-1438940517-1-1.jpg",
+                    src:"./images/images1.jpg",
                     description: "POND'S vanishing cream is a light, non-greasy lotion that gives you silky smooth skin. Its unique formulation is enriched with vitamins that soften your skin."
                 }
             },
@@ -37,7 +37,7 @@ var allProducts = {
                 "vanishing cream": {
                     name: "vaseline vanishing cream",
                     price: 2500,
-                    src: "https://media.naheed.pk/catalog/product/cache/2f2d0cb0c5f92580479e8350be94f387/1/1/1187840-1.jpg",
+                    src: "./images/1043979.avif",
                     description: "vaseline'S vanishing cream is a light, non-greasy lotion that gives you silky smooth skin. Its unique formulation is enriched with vitamins that soften your skin."
                 }
             },
@@ -145,7 +145,7 @@ var allProducts = {
                 "mascara": {
                     name: "Maybelline Lash Sensational Mascara",
                     price: 950,
-                    src: "./images/mascara.jpg",
+                    src: "./images/maskara.jpg",
                     description: "Volumizing mascara for full, dramatic lashes."
                 }
             },
@@ -334,13 +334,13 @@ var allProducts = {
 };
 var allCards =  document.getElementById("allCards")
 for(var products in allProducts){
-    // console.log(allProducts[products]);
+    
     for(var categories in allProducts[products]){
-        // console.log(allProducts[products][categories]);
+       
         for(var brands in allProducts[products][categories]){
-            // console.log(allProducts[products][categories][brands]);
+           
             for(var items in allProducts[products][categories][brands]){
-                // console.log(allProducts[products][categories][brands][items].price);
+                
                 allCards.innerHTML +=`
                 <div class="col">
           <div class="card h-100">
@@ -360,8 +360,137 @@ for(var products in allProducts){
             }
         }
     }
-    
 }
+
+var productMenu = document.getElementById("productMenu");
+var categoryMenu = document.getElementById("categoryMenu");
+for (var products in allProducts) {
+  
+  productMenu.innerHTML += `
+    <option value="${products}">${products}</option>
+    `;
+}
+
+function productChange() {
+  categoryMenu.innerHTML = `<option value="">Select Category</option>`;
+  
+  sidebar.style.display = "none";
+
+  for (var categories in allProducts[productMenu.value]) {
+    categoryMenu.innerHTML += `
+      <option value="${categories}">${categories}</option>`;
+  }
+}
+
+
+
+function filterProduct(){
+
+    if(productMenu.value === "" || categoryMenu.value === ""){
+        sidebar.style.display = "none";
+        return;
+    }else
+         sidebar.style.display = "block";
+
+    sidebar.innerHTML = `
+        <button id="showAllBtn" onclick="showAll()">Show All</button>
+    `;
+
+    for(var brands in allProducts[productMenu.value][categoryMenu.value]){
+
+        sidebar.innerHTML += `
+        <h5 onclick="showBrandProducts('${brands}')">
+            ${brands}
+        </h5>`;
+    }
+}
+
+
+
+
+
+
+function showAll(){
+    allCards.innerHTML = "";
+
+    for(var products in allProducts){
+        for(var categories in allProducts[products]){
+            for(var brands in allProducts[products][categories]){
+                for(var items in allProducts[products][categories][brands]){
+
+                    allCards.innerHTML += `
+                    <div class="col">
+                      <div class="card h-100">
+                        <img src="${allProducts[products][categories][brands][items].src}" class="card-img-top" />
+                        <div class="card-body">
+                          <h5>${allProducts[products][categories][brands][items].name}</h5>
+                          <p>${allProducts[products][categories][brands][items].description}</p>
+                        </div>
+                      </div>
+                    </div>`;
+                }
+            }
+        }
+    }
+}
+
+function showBrandProducts(brand){
+
+   
+    var allBrands = document.querySelectorAll("#sidebar h5");
+    allBrands.forEach(el => el.classList.remove("active-brand"));
+
+    
+    event.target.classList.add("active-brand");
+
+    allCards.innerHTML = "";
+
+    var itemsObj = allProducts[productMenu.value][categoryMenu.value][brand];
+
+    for(var items in itemsObj){
+
+        allCards.innerHTML += `
+        <div class="col">
+          <div class="card h-100">
+            <img src="${itemsObj[items].src}" class="card-img-top" />
+            <div class="card-body">
+              <h5 class="card-title">${itemsObj[items].name.toUpperCase()}</h5>
+              <p class="card-text">${itemsObj[items].description}</p>
+            </div>
+            <div class="card-footer">
+              <small>Price: ${itemsObj[items].price}/-</small>
+            </div>
+          </div>
+        </div>`;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 (async () => {
   await loadFireflyPreset(tsParticles);
@@ -382,7 +511,7 @@ tsParticles.load({
   options: {
     particles: {
       shape: {
-        type: "square", // starting from v2, this require the square shape script
+        type: "square", 
       },
     },
     background:{
